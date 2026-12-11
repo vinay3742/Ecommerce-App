@@ -36,7 +36,7 @@ fun SearchBar(
     modifier:Modifier = Modifier
 ){
     Box(
-        modifier = Modifier
+        modifier = modifier
             .height(50.dp)
             .clip(RoundedCornerShape(25.dp))
             .background(Color.LightGray.copy(alpha = 0.2f)),
