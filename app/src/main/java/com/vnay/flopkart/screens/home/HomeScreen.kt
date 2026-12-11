@@ -10,7 +10,8 @@ import androidx.compose.runtime.Composable
 fun HomeScreen(){
 
     Scaffold(
-        topBar = {MyTopAppBar()}
+        topBar = {MyTopAppBar()},
+        bottomBar = {BottomNavigationBar()}
     ) {
         Text("Demo")
     }
