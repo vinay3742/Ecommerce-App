@@ -6,7 +6,9 @@ plugins {
 android {
     namespace = "com.vnay.flopkart"
     compileSdk {
-        version = release(37)
+        version = release(37){
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
@@ -53,4 +55,6 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation("androidx.compose.material:material-icons-extended-android:1.7.8")
+    implementation("io.coil-kt.coil3:coil-compose:3.7.0")
+    implementation("io.coil-kt.coil3:coil-network-okhttp:3.7.0")
 }
