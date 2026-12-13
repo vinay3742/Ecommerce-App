@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import com.vnay.flopkart.model.Category
+import com.vnay.flopkart.model.Product
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
@@ -80,6 +82,22 @@ fun HomeScreen(){
             Spacer(modifier = Modifier.height(16.dp))
             SectionTitle("Featured","View All") {
                 /*TODO() add navigation*/
+            }
+
+            val productsList = listOf(
+                Product("1","smartphone",999.9,"https://image.pngaaa.com/404/1144404-middle.png"),
+                Product("2","laptop",6999.9,"https://www.kindpng.com/picc/m/194-1945580_laptop-windows-10-png-windows-10-laptop-png.png"),
+            )
+
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                items(productsList){product->
+                    FeaturedProductCard(product) {
+                        /**  Handle the click event here **/
+                    }
+                }
             }
         }
     }
