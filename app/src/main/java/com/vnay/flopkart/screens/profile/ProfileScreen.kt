@@ -24,10 +24,12 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.vnay.flopkart.model.UserProfile
 
 @Composable
 fun ProfileScreen(
+    navController: NavController,
     onSignOut: ()-> Unit // Callback for sign-out action
 ){
     // Getting current user

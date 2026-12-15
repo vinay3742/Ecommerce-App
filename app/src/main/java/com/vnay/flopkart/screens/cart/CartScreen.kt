@@ -20,10 +20,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.vnay.flopkart.model.Product
 
 @Composable
-fun CartScreen(){
+fun CartScreen(navController: NavController){
     val cartItems = listOf(
         Product("3","smartphone",999.9,"https://image.pngaaa.com/404/1144404-middle.png")
     )

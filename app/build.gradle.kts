@@ -57,4 +57,9 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended-android:1.7.8")
     implementation("io.coil-kt.coil3:coil-compose:3.1.0")
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.1.0")
+
+    val nav_version = "2.10.2"
+
+    // Jetpack Compose integration
+    implementation("androidx.navigation:navigation-compose-android:2.10.2")
 }
