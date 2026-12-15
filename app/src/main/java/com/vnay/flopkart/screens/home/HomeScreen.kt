@@ -25,10 +25,14 @@ import com.vnay.flopkart.model.Product
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
-fun HomeScreen(navController: NavController){
+fun HomeScreen(
+    navController: NavController,
+    onProfileClick:()-> Unit,
+    onCartClick:()-> Unit
+    ){
 
     Scaffold(
-        topBar = {MyTopAppBar()},
+        topBar = {MyTopAppBar(onProfileClick, onCartClick)},
         bottomBar = {BottomNavigationBar()}
     ) { paddingValues ->
         Column(

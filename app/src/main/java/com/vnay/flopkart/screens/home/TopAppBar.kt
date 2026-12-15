@@ -19,7 +19,10 @@ import androidx.compose.ui.text.font.FontWeight
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MyTopAppBar(){
+fun MyTopAppBar(
+    onProfileClick:()-> Unit,
+    onCartClick:()->Unit
+){
     TopAppBar(
         title = { Text(
             text = "FlopKart",
@@ -35,7 +38,7 @@ fun MyTopAppBar(){
         ),
 
         actions = {
-            IconButton(onClick = {}) {
+            IconButton(onClick = {onCartClick()}) {
                 Icon(
                     imageVector = Icons.Default.ShoppingBag,
                     contentDescription = "Bag",
@@ -43,7 +46,7 @@ fun MyTopAppBar(){
                 )
             }
 
-            IconButton(onClick = {}) {
+            IconButton(onClick = {onProfileClick()}) {
                 Icon(
                     imageVector = Icons.Default.Person,
                     contentDescription = "Profile",

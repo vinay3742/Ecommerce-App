@@ -27,7 +27,11 @@ class MainActivity : ComponentActivity() {
                 // define routes using composable(){}
                 // for each screen you want to support
                 composable("Home"){
-                    HomeScreen(navController = navController)
+                    HomeScreen(
+                        navController = navController,
+                        onProfileClick = { navController.navigate("Profile") },
+                        onCartClick = { navController.navigate("Cart") }
+                        )
                 }
                 composable("Cart"){
                     CartScreen(navController = navController)
