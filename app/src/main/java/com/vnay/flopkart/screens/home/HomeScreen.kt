@@ -55,7 +55,7 @@ fun HomeScreen(
 
             // Categories Section
             SectionTitle("Categories","View All") {
-                /*TODO() add navigation*/
+                navController.navigate("Categories")
             }
             // Mocking the categories
             val categories:List<Category> = listOf(

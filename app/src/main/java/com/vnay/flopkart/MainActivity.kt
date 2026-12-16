@@ -8,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.vnay.flopkart.screens.cart.CartScreen
+import com.vnay.flopkart.screens.catergory.CategoryScreen
 import com.vnay.flopkart.screens.home.HomeScreen
 import com.vnay.flopkart.screens.profile.ProfileScreen
 
@@ -38,6 +39,9 @@ class MainActivity : ComponentActivity() {
                 }
                 composable("Profile"){
                     ProfileScreen(navController = navController, onSignOut = {})
+                }
+                composable("Categories"){
+                    CategoryScreen(navController)
                 }
             }
         }
