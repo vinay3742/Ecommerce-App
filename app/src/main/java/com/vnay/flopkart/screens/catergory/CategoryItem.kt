@@ -87,7 +87,9 @@ fun CategoryItem(
                 // Category Name
                 Text(
                     text = category.name,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xF4000000),
+                    maxLines = 1
                 )
             }
         }
