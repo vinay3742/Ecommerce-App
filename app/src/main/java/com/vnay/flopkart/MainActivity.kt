@@ -14,6 +14,7 @@ import com.vnay.flopkart.screens.navigation.Screens
 import com.vnay.flopkart.screens.products.ProductDetailScreen
 import com.vnay.flopkart.screens.products.ProductScreen
 import com.vnay.flopkart.screens.profile.ProfileScreen
+import com.vnay.flopkart.screens.profile.SignUpScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,11 +27,11 @@ class MainActivity : ComponentActivity() {
             // Nav Host: Manages navigation between screens
             NavHost(
                 navController = navController,
-                startDestination  = "Home"
+                startDestination  = Screens.Home.route
             ){
                 // define routes using composable(){}
                 // for each screen you want to support
-                composable("Home"){
+                composable(Screens.Home.route){
                     HomeScreen(
                         navController = navController,
                         onProfileClick = { navController.navigate(Screens.ProductDetail.route) },
@@ -57,6 +58,16 @@ class MainActivity : ComponentActivity() {
                     if(categoryId!=null){
                         ProductScreen(categoryId, navController)
                     }
+                }
+                composable(Screens.SignUp.route){
+                    SignUpScreen(
+                        onNavigateToLogin = {
+                            navController.navigate(Screens.Login.route)
+                        },
+                        onSignUpSuccess = {
+                            navController.navigate(Screens.Home.route)
+                        }
+                    )
                 }
             }
         }

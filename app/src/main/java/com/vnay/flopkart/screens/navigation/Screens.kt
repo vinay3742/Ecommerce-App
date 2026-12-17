@@ -4,6 +4,7 @@ sealed class Screens(val route:String) {
 
     // Define screen routes for navigation in Compose
     // Each object represents a screen in the app's nav graph
+    object Home:Screens("Home")
     object Cart: Screens("Cart")
 
     object ProductDetail: Screens("product_detail/{productId}"){
@@ -17,4 +18,7 @@ sealed class Screens(val route:String) {
     }
 
     object CategoryList: Screens("category_list")
+
+    object Login: Screens("Login")
+    object SignUp: Screens("SignUp")
 }
