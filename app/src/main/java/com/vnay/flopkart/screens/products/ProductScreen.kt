@@ -16,7 +16,7 @@ import com.vnay.flopkart.screens.navigation.Screens
 
 @Composable
 fun ProductScreen(
-    categoryId : Int,
+    categoryId : String,
     navController: NavController
 ){
     // Fetch Products from viewModel

@@ -19,6 +19,7 @@ import androidx.compose.ui.input.pointer.stylusHoverIcon
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.vnay.flopkart.model.Category
+import com.vnay.flopkart.screens.navigation.Screens
 
 @Composable
 fun CategoryScreen(
@@ -57,10 +58,12 @@ fun CategoryScreen(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)
             ) {
                 items(categories){category->
-                    CategoryItem(category = category, onClick = {
-                        //navController.navigate(
-                            /** Handle the click even on category **/
-                        //)
+                    CategoryItem(
+                        category = category,
+                        onClick = {
+                        navController.navigate(
+                            Screens.ProductList.createRoute(category.id.toString())
+                        )
                     })
                 }
             }

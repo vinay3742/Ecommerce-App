@@ -11,6 +11,8 @@ import com.vnay.flopkart.screens.cart.CartScreen
 import com.vnay.flopkart.screens.catergory.CategoryScreen
 import com.vnay.flopkart.screens.home.HomeScreen
 import com.vnay.flopkart.screens.navigation.Screens
+import com.vnay.flopkart.screens.products.ProductDetailScreen
+import com.vnay.flopkart.screens.products.ProductScreen
 import com.vnay.flopkart.screens.profile.ProfileScreen
 
 class MainActivity : ComponentActivity() {
@@ -35,14 +37,26 @@ class MainActivity : ComponentActivity() {
                         onCartClick = { navController.navigate(Screens.Cart.route) }
                         )
                 }
-                composable("Cart"){
+                composable(Screens.Cart.route){
                     CartScreen(navController = navController)
                 }
-                composable("Profile"){
+                composable(Screens.Profile.route){
                     ProfileScreen(navController = navController, onSignOut = {})
                 }
-                composable("Categories"){
+                composable(Screens.CategoryList.route){
                     CategoryScreen(navController)
+                }
+                composable(Screens.ProductDetail.route){
+                    val productId = it.arguments?.getString("productId")
+                    if(productId != null){
+                        ProductDetailScreen(productId)
+                    }
+                }
+                composable(Screens.ProductList.route){
+                    val categoryId = it.arguments?.getString("categoryId")
+                    if(categoryId!=null){
+                        ProductScreen(categoryId, navController)
+                    }
                 }
             }
         }

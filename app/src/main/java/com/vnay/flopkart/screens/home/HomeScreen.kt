@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.vnay.flopkart.model.Category
 import com.vnay.flopkart.model.Product
+import com.vnay.flopkart.screens.navigation.Screens
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
@@ -55,7 +56,7 @@ fun HomeScreen(
 
             // Categories Section
             SectionTitle("Categories","View All") {
-                navController.navigate("Categories")
+                navController.navigate(Screens.CategoryList.route)
             }
             // Mocking the categories
             val categories:List<Category> = listOf(
