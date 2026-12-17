@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.vnay.flopkart.model.Product
+import com.vnay.flopkart.screens.navigation.Screens
 
 @Composable
 fun ProductScreen(
@@ -50,7 +51,7 @@ fun ProductScreen(
                         product = product,
                         onClick = {
                             // Navigate to ProductDetailScreen with the product id
-                            navController.navigate()
+                            navController.navigate(Screens.ProductDetail.createRoute(product.id))
                         },
                         onAddToCart = {
                             // Add the product to cart

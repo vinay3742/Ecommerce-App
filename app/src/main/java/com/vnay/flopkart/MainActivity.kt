@@ -10,6 +10,7 @@ import androidx.navigation.compose.rememberNavController
 import com.vnay.flopkart.screens.cart.CartScreen
 import com.vnay.flopkart.screens.catergory.CategoryScreen
 import com.vnay.flopkart.screens.home.HomeScreen
+import com.vnay.flopkart.screens.navigation.Screens
 import com.vnay.flopkart.screens.profile.ProfileScreen
 
 class MainActivity : ComponentActivity() {
@@ -30,8 +31,8 @@ class MainActivity : ComponentActivity() {
                 composable("Home"){
                     HomeScreen(
                         navController = navController,
-                        onProfileClick = { navController.navigate("Profile") },
-                        onCartClick = { navController.navigate("Cart") }
+                        onProfileClick = { navController.navigate(Screens.ProductDetail.route) },
+                        onCartClick = { navController.navigate(Screens.Cart.route) }
                         )
                 }
                 composable("Cart"){
