@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "246990569065",
+    "project_id": "flopkart-28f52",
+    "storage_bucket": "flopkart-28f52.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:246990569065:android:ceb2a8fac9c1056508acf8",
+        "android_client_info": {
+          "package_name": "com.vnay.flopkart"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDrASVfrrx1XPNgoEGq3FziPT5QqnQYXso"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
