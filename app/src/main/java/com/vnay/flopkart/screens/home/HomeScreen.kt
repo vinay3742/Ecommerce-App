@@ -14,22 +14,28 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.vnay.flopkart.model.Category
 import com.vnay.flopkart.model.Product
 import com.vnay.flopkart.screens.navigation.Screens
+import com.vnay.flopkart.viewmodel.CategoryViewModel
+import com.vnay.flopkart.viewmodel.ProductViewModel
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
 fun HomeScreen(
     navController: NavController,
     onProfileClick:()-> Unit,
-    onCartClick:()-> Unit
+    onCartClick:()-> Unit,
+    productViewModel: ProductViewModel = hiltViewModel(),
+    categoryViewModel: CategoryViewModel = hiltViewModel()
     ){
 
     Scaffold(
@@ -59,10 +65,10 @@ fun HomeScreen(
                 navController.navigate(Screens.CategoryList.route)
             }
             // Mocking the categories
-            val categories:List<Category> = listOf(
-                Category(1,"Electronics","https://cdn-icons-png.flaticon.com/512/1555/1555401.png"),
-                Category(2,"Clothing","https://cdn-icons-png.flaticon.com/512/2935/2935183.png")
-            )
+            val categoriesState = categoryViewModel.categories.collectAsState()
+            val categories = categoriesState.value
+
+
             // The Selected Category
             val selectedCategory = remember { mutableStateOf(0) }
 
@@ -90,18 +96,21 @@ fun HomeScreen(
                 /*TODO() add navigation*/
             }
 
-            val productsList = listOf(
-                Product("1","smartphone",999.9,"https://image.pngaaa.com/404/1144404-middle.png"),
-                Product("2","laptop",6999.9,"https://www.kindpng.com/picc/m/194-1945580_laptop-windows-10-png-windows-10-laptop-png.png"),
-            )
+            // fetch products when the screen is first displayed
+            productViewModel.getAllProductsInFirestore()
+            val allProductsState = productViewModel.allProducts.collectAsState()
+            val allProductsFound = allProductsState.value
 
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                items(productsList){product->
+                items(allProductsFound){product->
                     FeaturedProductCard(product) {
                         /**  Handle the click event here **/
+                        navController.navigate(
+                            Screens.ProductDetail.createRoute(product.id)
+                        )
                     }
                 }
             }

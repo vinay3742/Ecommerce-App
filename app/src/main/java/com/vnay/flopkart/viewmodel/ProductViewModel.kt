@@ -18,7 +18,7 @@ class ProductViewModel @Inject constructor(
     private val _products = MutableStateFlow<List<Product>>(emptyList())
     val products: StateFlow<List<Product>> get() = _products
 
-    private fun fetchProducts(categoryId:String){
+    fun fetchProducts(categoryId:String){
         viewModelScope.launch {
             try {
                 val products = repository.getProductsByCategory(categoryId)
@@ -31,7 +31,7 @@ class ProductViewModel @Inject constructor(
     private val _allProducts = MutableStateFlow<List<Product>>(emptyList())
     val allProducts: StateFlow<List<Product>> get() = _allProducts
 
-    private fun getAllProductsInFirestore(productId:String){
+    fun getAllProductsInFirestore(){
         viewModelScope.launch {
             try {
                 val allProducts = repository.getAllProductsInFirestore()

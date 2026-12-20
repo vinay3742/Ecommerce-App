@@ -24,7 +24,7 @@ class CategoryViewModel @Inject constructor(
         fetchCategories()
     }
 
-    private fun fetchCategories() {
+    fun fetchCategories() {
         viewModelScope.launch {
             repository.getCategoriesFlow()
                 .catch {
