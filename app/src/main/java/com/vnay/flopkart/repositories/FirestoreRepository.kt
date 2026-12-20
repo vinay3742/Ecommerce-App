@@ -1,11 +1,15 @@
 package com.vnay.flopkart.repositories
 
+import android.util.Log
 import androidx.compose.animation.core.snap
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.toObjects
 import com.vnay.flopkart.model.Category
+import com.vnay.flopkart.model.Product
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -40,4 +44,50 @@ class FirestoreRepository @Inject constructor(
                 listenerRegistration.remove()
             }
         }
+
+    suspend fun getProductsByCategory(categoryId:String):List<Product>{
+        return try {
+            // result will contain a QuerySnapshot of all documents
+            // in "products" where "categoryId" matches the
+            // provided value
+            val result = firestore.collection("products")
+                .whereEqualTo("categoryId",categoryId)
+                .get()
+                .await()
+
+            result.toObjects(Product::class.java).also {
+                Log.v("TAGY", "Mapped products: $it")
+            }
+        } catch (e: Exception){
+            emptyList()
+        }
+    }
+
+    suspend fun getProductById(productId:String): Product?{
+        return try {
+            val result = firestore.collection("products")
+                .document(productId)
+                .get()
+                .await()
+
+            result.toObject(Product::class.java)
+        } catch (e: Exception){
+            null
+        }
+    }
+
+    suspend fun getAllProductsInFirestore():List<Product>{
+        return try {
+            // Get all products and filter locally(for small datasets)
+            val allProducts = firestore.collection("products")
+                .get()
+                .await()
+                .documents
+                .mapNotNull { it.toObject(Product::class.java) }
+
+            allProducts
+        } catch (e: Exception){
+            emptyList()
+        }
+    }
 }
