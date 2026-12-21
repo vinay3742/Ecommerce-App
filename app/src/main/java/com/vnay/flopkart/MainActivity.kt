@@ -15,7 +15,10 @@ import com.vnay.flopkart.screens.products.ProductDetailScreen
 import com.vnay.flopkart.screens.products.ProductScreen
 import com.vnay.flopkart.screens.profile.ProfileScreen
 import com.vnay.flopkart.screens.profile.SignUpScreen
+import dagger.hilt.android.AndroidEntryPoint
 
+
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
