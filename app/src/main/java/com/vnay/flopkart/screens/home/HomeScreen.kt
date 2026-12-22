@@ -82,8 +82,11 @@ fun HomeScreen(
                         text = categories[it].name,
                         isSelected = selectedCategory.value == it,
                         onClick = {
-                            selectedCategory.value =it
+                            selectedCategory.value = categories[it].id
                             /* Do the navigation logic */
+                            navController.navigate(
+                                Screens.ProductList.createRoute(selectedCategory.value.toString())
+                            )
                         }
                     )
                 }

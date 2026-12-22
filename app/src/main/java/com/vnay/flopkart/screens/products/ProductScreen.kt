@@ -8,26 +8,31 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.vnay.flopkart.model.Product
 import com.vnay.flopkart.screens.navigation.Screens
+import com.vnay.flopkart.viewmodel.ProductViewModel
 
 @Composable
 fun ProductScreen(
     categoryId : String,
-    navController: NavController
+    navController: NavController,
+    productViewModel: ProductViewModel = hiltViewModel()
 ){
     // Fetch Products from viewModel
+    LaunchedEffect(categoryId) {
+        productViewModel.fetchProducts(categoryId)
+    }
 
 
     // Collect the products from the viewModel
-    val products = listOf(
-        Product("1","smartphone",999.9,"https://image.pngaaa.com/404/1144404-middle.png"),
-        Product("2","laptop",6999.9,"https://www.kindpng.com/picc/m/194-1945580_laptop-windows-10-png-windows-10-laptop-png.png"),
-        Product("3","headphone",69.9,"https://www.kindpng.com/picc/m/194-1945580_laptop-windows-10-png-windows-10-laptop-png.png"),
-    )
+    val productState = productViewModel.products.collectAsState()
+    val products = productState.value
 
     // Display the products
     Column(

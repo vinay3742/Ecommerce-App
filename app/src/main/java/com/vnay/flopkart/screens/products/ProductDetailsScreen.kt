@@ -17,28 +17,37 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil3.compose.rememberAsyncImagePainter
 import com.vnay.flopkart.model.Product
 import com.vnay.flopkart.screens.navigation.Screens
+import com.vnay.flopkart.viewmodel.ProductDetailsViewModel
 
 @Composable
 fun ProductDetailScreen(
-    productId:String
+    productId:String,
+    productDetailsViewModel: ProductDetailsViewModel = hiltViewModel()
 ){
     // Fetch the product details when the screen is
     // first displayed
+    LaunchedEffect(productId) {
+        productDetailsViewModel.fetchProductDetails(productId)
+    }
 
 
     // Collect the product details from the viewModel
-    val myDummyProduct = Product("1","smartphone",999.9,"https://image.pngaaa.com/404/1144404-middle.png")
+    val productState = productDetailsViewModel.product.collectAsState()
+    val product = productState.value
 
-    if(myDummyProduct == null){
+    if(product == null){
         Text("Product Not Found!")
     } else{
         Column(
@@ -47,7 +56,7 @@ fun ProductDetailScreen(
             // Product Image
             Image(
                 painter = rememberAsyncImagePainter(
-                    model = myDummyProduct.imageUrl,
+                    model = product.imageUrl,
                     contentScale = ContentScale.Crop
                 ),
                 contentDescription = "Product Image",
@@ -57,21 +66,21 @@ fun ProductDetailScreen(
             Spacer(modifier = Modifier.height(16.dp))
             // Product Name
             Text(
-                text = myDummyProduct.name,
+                text = product.name,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(8.dp))
             // Product Price
             Text(
-                text = "${myDummyProduct.price}",
+                text = "${product.price}",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(16.dp))
             // Product Description
             Text(
-                text = myDummyProduct.categoryId ?: "No Description found",
+                text = product.categoryId ?: "No Description found",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
