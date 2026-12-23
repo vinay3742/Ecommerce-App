@@ -13,22 +13,25 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.stylusHoverIcon
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.vnay.flopkart.model.Category
 import com.vnay.flopkart.screens.navigation.Screens
+import com.vnay.flopkart.viewmodel.CategoryViewModel
 
 @Composable
 fun CategoryScreen(
-    navController: NavController
+    navController: NavController,
+    categoryViewModel: CategoryViewModel = hiltViewModel()
 ){
-    val categories:List<Category> = listOf(
-        Category(1,"Electronics","https://cdn-icons-png.flaticon.com/512/1555/1555401.png"),
-        Category(2,"Clothing","https://cdn-icons-png.flaticon.com/512/2935/2935183.png")
-    )
+
+    val categoriesState = categoryViewModel.categories.collectAsState()
+    val categories = categoriesState.value
 
     Column(
 

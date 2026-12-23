@@ -96,7 +96,9 @@ fun HomeScreen(
             // Featured Product Section
             Spacer(modifier = Modifier.height(16.dp))
             SectionTitle("Featured","View All") {
-                /*TODO() add navigation*/
+                navController.navigate(
+                    Screens.CategoryList.route
+                )
             }
 
             // fetch products when the screen is first displayed
