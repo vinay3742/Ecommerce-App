@@ -11,14 +11,13 @@ sealed class Screens(val route:String) {
         fun createRoute(productId:String) = "product_detail/$productId"
     }
 
-    object Profile: Screens("Profile")
-
     object ProductList: Screens("product_list/{categoryId}"){
         fun createRoute(categoryId:String) = "product_list/$categoryId"
     }
 
     object CategoryList: Screens("category_list")
 
+    object Profile: Screens("Profile")
     object Login: Screens("Login")
     object SignUp: Screens("SignUp")
 }

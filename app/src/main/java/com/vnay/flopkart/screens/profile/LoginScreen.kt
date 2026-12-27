@@ -14,6 +14,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -25,19 +27,26 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.vnay.flopkart.viewmodel.AuthViewModel
 
 @Composable
 fun LoginScreen(
     onNavigateToSignUp: ()->Unit,
-    onLoginSuccess:()->Unit
+    onLoginSuccess:()->Unit,
+    authViewModel: AuthViewModel = hiltViewModel()
 ){
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     // Auth State
-    val authState = false
-    if(authState){
-        onLoginSuccess()
+    val authState by authViewModel.authState.collectAsState()
+
+    LaunchedEffect(authState) {
+        if(authState is AuthViewModel.AuthState.Success){
+            onLoginSuccess()
+        }
     }
+
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -70,7 +79,9 @@ fun LoginScreen(
             visualTransformation = PasswordVisualTransformation()
         )
         Spacer(modifier = Modifier.height(16.dp))
-        Button(onClick = {/* Handle Login */},
+        Button(onClick = {
+            authViewModel.login(email, password)
+        },
             modifier = Modifier.fillMaxWidth().height(50.dp)
             ) {
             // if login not loading

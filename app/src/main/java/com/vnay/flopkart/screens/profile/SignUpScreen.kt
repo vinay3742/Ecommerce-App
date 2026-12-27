@@ -15,6 +15,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,12 +28,15 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.vnay.flopkart.viewmodel.AuthViewModel
 import kotlin.math.sin
 
 @Composable
 fun SignUpScreen(
     onNavigateToLogin:()-> Unit,
-    onSignUpSuccess: ()-> Unit
+    onSignUpSuccess: ()-> Unit,
+    authViewModel: AuthViewModel = hiltViewModel()
 ){
 
     var email by remember{ mutableStateOf("") }
@@ -40,9 +45,12 @@ fun SignUpScreen(
 
     var passwordError by remember { mutableStateOf<String?>(null) }
 
-    val authState = true
-    if(authState){
-        onSignUpSuccess()
+    val authState by authViewModel.authState.collectAsState()
+
+    LaunchedEffect(authState) {
+        if(authState is AuthViewModel.AuthState.Success){
+            onSignUpSuccess()
+        }
     }
 
     Column(
@@ -109,6 +117,7 @@ fun SignUpScreen(
                 } else{
                     passwordError = null
                     // View Model Call
+                    authViewModel.signUp("You Jar",email, password)
                 }
             },
             modifier = Modifier.fillMaxWidth().height(50.dp),
