@@ -29,12 +29,14 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil3.compose.rememberAsyncImagePainter
 import com.vnay.flopkart.model.Product
 import com.vnay.flopkart.screens.navigation.Screens
+import com.vnay.flopkart.viewmodel.CartViewModel
 import com.vnay.flopkart.viewmodel.ProductDetailsViewModel
 
 @Composable
 fun ProductDetailScreen(
     productId:String,
-    productDetailsViewModel: ProductDetailsViewModel = hiltViewModel()
+    productDetailsViewModel: ProductDetailsViewModel = hiltViewModel(),
+    cartViewModel: CartViewModel = hiltViewModel()
 ){
     // Fetch the product details when the screen is
     // first displayed
@@ -86,7 +88,7 @@ fun ProductDetailScreen(
             )
         }
         IconButton(
-            onClick = {},  // Handle add to cart event
+            onClick = {cartViewModel.addToCart(product)},  // Handle add to cart event
             modifier = Modifier.padding(16.dp)
                 .background(color= MaterialTheme.colorScheme.primary, shape = CircleShape)
         ) {

@@ -16,18 +16,24 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.vnay.flopkart.model.Product
+import com.vnay.flopkart.screens.navigation.Screens
+import com.vnay.flopkart.viewmodel.CartViewModel
 
 @Composable
-fun CartScreen(navController: NavController){
-    val cartItems = listOf(
-        Product("3","smartphone",999.9,"https://image.pngaaa.com/404/1144404-middle.png")
-    )
+fun CartScreen(
+    navController: NavController,
+    cartViewModel: CartViewModel = hiltViewModel()
+    ){
+    val cartItemsState = cartViewModel.cartItems.collectAsState(emptyList())
+    val cartItems = cartItemsState.value
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp)
     ) {
@@ -48,7 +54,7 @@ fun CartScreen(navController: NavController){
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Button(onClick = {
-                    /** Handle Button Click **/
+                    navController.popBackStack()
                 }) {
                     Text("Continue Shopping")
                 }
@@ -60,7 +66,9 @@ fun CartScreen(navController: NavController){
                 items(cartItems){ item->
                     CartItemCard(
                         item = item,
-                        onRemoveItem = {/** Handle Remove Item **/}
+                        onRemoveItem = {
+                            cartViewModel.removeFromCart(item)
+                        }
                     )
                 }
             }
@@ -74,7 +82,7 @@ fun CartScreen(navController: NavController){
                     horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(text = "Total:", style = MaterialTheme.typography.titleMedium)
                     // call the viewModel to get total price
-                    Text(text = "...$",
+                    Text(text = "$${cartViewModel.calculateTotal(cartItems)}",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )

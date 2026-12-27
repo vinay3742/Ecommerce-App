@@ -16,13 +16,15 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.vnay.flopkart.model.Product
 import com.vnay.flopkart.screens.navigation.Screens
+import com.vnay.flopkart.viewmodel.CartViewModel
 import com.vnay.flopkart.viewmodel.ProductViewModel
 
 @Composable
 fun ProductScreen(
     categoryId : String,
     navController: NavController,
-    productViewModel: ProductViewModel = hiltViewModel()
+    productViewModel: ProductViewModel = hiltViewModel(),
+    cartViewModel: CartViewModel = hiltViewModel()
 ){
     // Fetch Products from viewModel
     LaunchedEffect(categoryId) {
@@ -61,6 +63,7 @@ fun ProductScreen(
                         onAddToCart = {
                             // Add the product to cart
                             // Room Database Insertion function
+                            cartViewModel.addToCart(product)
                         }
                         )
                 }

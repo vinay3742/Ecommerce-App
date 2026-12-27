@@ -1,0 +1,36 @@
+package com.vnay.flopkart.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.vnay.flopkart.model.Product
+import com.vnay.flopkart.repositories.CartRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+
+@HiltViewModel
+class CartViewModel @Inject constructor(
+    private val repository: CartRepository
+): ViewModel() {
+    val cartItems = repository.allCartItems
+
+    fun addToCart(product: Product) =
+        viewModelScope.launch {
+            repository.addToCart(product)
+        }
+
+    fun removeFromCart(cartItem: Product) =
+        viewModelScope.launch {
+            repository.removeFromCart(cartItem)
+        }
+
+    fun clearCart() =
+        viewModelScope.launch {
+            repository.clearCart()
+        }
+
+    fun calculateTotal(items: List<Product>): Double{
+        return items.sumOf { it.price }
+    }
+}
