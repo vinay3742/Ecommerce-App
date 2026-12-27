@@ -15,13 +15,17 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import androidx.navigation.compose.currentBackStackEntryAsState
+import com.vnay.flopkart.screens.navigation.Screens
 
 @Composable
-fun BottomNavigationBar(){
+fun BottomNavigationBar(navController: NavController){
 
     val currentItem = ""
 
@@ -29,29 +33,29 @@ fun BottomNavigationBar(){
         BottomNavItem(
             title = "Home",
             icon = Icons.Default.Home,
-            route = "Home",
+            route = Screens.Home.route,
         ),
         BottomNavItem(
             title = "Categories",
             icon = Icons.Default.Search,
-            route = "Categories",
+            route = Screens.CategoryList.route,
         ),
         BottomNavItem(
             title = "Wishlist",
             icon = Icons.Default.Favorite,
-            route = "Cart",
+            route = Screens.Cart.route,
             badgeCount = 5
         ),
         BottomNavItem(
             title = "Cart",
             icon = Icons.Default.ShoppingBag,
-            route = "Cart",
+            route = Screens.Cart.route,
             badgeCount = 3
         ),
         BottomNavItem(
             title = "Profile",
             icon = Icons.Default.Person,
-            route = "Profile"
+            route = Screens.Profile.route
         )
     )
 
@@ -61,6 +65,10 @@ fun BottomNavigationBar(){
         contentColor = Color.Black,
         tonalElevation = 8.dp
     ) {
+        // converting the current nav back entry into a state
+        val navBackStackEntry by navController.currentBackStackEntryAsState()
+        // getting the route of the current destination
+        val currentRoute = navBackStackEntry?.destination?.route
         items.forEach { item ->
             NavigationBarItem(
                 icon = {
@@ -84,8 +92,15 @@ fun BottomNavigationBar(){
                     }
                 },
                 label = {Text(item.title)},
-                selected = currentItem == item.route,
-                onClick = {/*TODO()*/ }
+                selected = currentRoute == item.route,
+                onClick = {
+                    // Navigating between screens
+                    navController.navigate(item.route){
+                        popUpTo(navController.graph.startDestinationId)
+                        launchSingleTop = true
+                    }
+                },
+                alwaysShowLabel = true
             )
         }
     }
