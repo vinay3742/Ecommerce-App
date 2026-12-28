@@ -27,7 +27,9 @@ import com.vnay.flopkart.viewmodel.CategoryViewModel
 @Composable
 fun CategoryScreen(
     navController: NavController,
-    categoryViewModel: CategoryViewModel = hiltViewModel()
+    categoryViewModel: CategoryViewModel = hiltViewModel(),
+    onCartClick:()-> Unit = {},
+    onProfileClick:()->Unit = {}
 ){
 
     val categoriesState = categoryViewModel.categories.collectAsState()

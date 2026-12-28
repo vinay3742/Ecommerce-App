@@ -4,6 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -13,8 +17,10 @@ import com.vnay.flopkart.screens.home.HomeScreen
 import com.vnay.flopkart.screens.navigation.Screens
 import com.vnay.flopkart.screens.products.ProductDetailScreen
 import com.vnay.flopkart.screens.products.ProductScreen
+import com.vnay.flopkart.screens.profile.LoginScreen
 import com.vnay.flopkart.screens.profile.ProfileScreen
 import com.vnay.flopkart.screens.profile.SignUpScreen
+import com.vnay.flopkart.viewmodel.AuthViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 
@@ -26,6 +32,16 @@ class MainActivity : ComponentActivity() {
         setContent {
             // Navigation System
             val navController = rememberNavController()
+
+            // Auth View Model
+            val authViewModel : AuthViewModel = hiltViewModel()
+
+            // properly observe the state
+            val isLoggedIn by remember{
+                derivedStateOf {
+                    authViewModel.isLoggedIn
+                }
+            }
 
             // Nav Host: Manages navigation between screens
             NavHost(
@@ -45,10 +61,24 @@ class MainActivity : ComponentActivity() {
                     CartScreen(navController = navController)
                 }
                 composable(Screens.Profile.route){
-                    ProfileScreen(navController = navController, onSignOut = {})
+                    ProfileScreen(navController = navController, onSignOut = {
+                        authViewModel.signOut()
+                        navController.navigate(Screens.Login.route)
+                    })
                 }
                 composable(Screens.CategoryList.route){
-                    CategoryScreen(navController)
+                    CategoryScreen(
+                        navController,
+                        onCartClick = {navController.navigate(Screens.Cart.route)},
+                        onProfileClick = {
+                            // Switch for logging in or display profile
+                            if(isLoggedIn){
+                                navController.navigate(Screens.Profile.route)
+                            } else{
+                                navController.navigate(Screens.Login.route)
+                            }
+                        }
+                        )
                 }
                 composable(Screens.ProductDetail.route){
                     val productId = it.arguments?.getString("productId")
@@ -72,6 +102,17 @@ class MainActivity : ComponentActivity() {
                         }
                     )
                 }
+                composable (Screens.Login.route){
+                    LoginScreen(
+                        onNavigateToSignUp = {
+                            navController.navigate(Screens.SignUp.route)
+                        },
+                        onLoginSuccess = {
+                            navController.navigate(Screens.CategoryList.route)
+                        }
+                    )
+                }
+
             }
         }
     }
