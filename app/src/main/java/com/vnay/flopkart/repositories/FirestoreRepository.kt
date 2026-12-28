@@ -90,4 +90,26 @@ class FirestoreRepository @Inject constructor(
             emptyList()
         }
     }
+
+    suspend fun searchProducts(query:String): List<Product>{
+        return try {
+            // convert query to lowercase for case-insensitive search
+            val searchQuery = query.lowercase()
+
+            // Get all products and filter locally
+            val allProducts = firestore.collection("products")
+                .get()
+                .await()
+                .documents
+                .mapNotNull { it.toObject(Product::class.java) }
+
+            // Filter products where name contains the query
+            allProducts.filter { product->
+                product.name.lowercase().contains(searchQuery)
+            }
+        } catch (e: Exception){
+            Log.e("TAGY","Error search product ${e.message}")
+            emptyList()
+        }
+    }
 }

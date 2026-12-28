@@ -27,6 +27,7 @@ import com.vnay.flopkart.model.Product
 import com.vnay.flopkart.screens.navigation.Screens
 import com.vnay.flopkart.viewmodel.CategoryViewModel
 import com.vnay.flopkart.viewmodel.ProductViewModel
+import com.vnay.flopkart.viewmodel.SearchViewModel
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
@@ -35,7 +36,8 @@ fun HomeScreen(
     onProfileClick:()-> Unit,
     onCartClick:()-> Unit,
     productViewModel: ProductViewModel = hiltViewModel(),
-    categoryViewModel: CategoryViewModel = hiltViewModel()
+    categoryViewModel: CategoryViewModel = hiltViewModel(),
+    searchViewModel: SearchViewModel = hiltViewModel()
     ){
 
     Scaffold(
@@ -53,7 +55,8 @@ fun HomeScreen(
                 query = searchQuery.value,
                 onQueryChange = {searchQuery.value = it},
                 onSearch = {
-                    /** Do the search logic **/
+                    searchViewModel.searchProducts(searchQuery.value)
+                    focusManager.clearFocus()
                 },
                 modifier = Modifier.fillMaxWidth().padding(16.dp)
             )
