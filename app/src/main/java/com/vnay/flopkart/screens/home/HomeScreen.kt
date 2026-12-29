@@ -62,6 +62,9 @@ fun HomeScreen(
             )
 
             // Search Results Section
+            if(searchQuery.value.isNotBlank()){
+                SearchResultSection(navController)
+            }
 
             // Categories Section
             SectionTitle("Categories","View All") {
